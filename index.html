@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fcf8f5">
+    <meta name="description" content="Aze Archive — our story, still being written.">
+    <title>Aze Archive</title>
+    <link rel="icon" type="image/svg+xml" href="assets/decorations/coquette-bow.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400;1,500&family=Caveat:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="lily.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body class="book-intro-active">
+    <section class="book-intro" id="book-intro" role="dialog" aria-modal="true" aria-labelledby="book-cover-title">
+      <div class="book-stage">
+        <div class="photo-book" id="photo-book">
+          <div class="book-page-block" aria-hidden="true"></div>
+          <div class="book-back-cover" aria-hidden="true"></div>
+          <button class="photo-book-cover" id="open-photo-book" type="button" aria-label="Open The Aze Archive">
+            <span class="book-cover-inner">
+              <span class="book-cover-title" id="book-cover-title">The Aze Archive</span>
+            </span>
+          </button>
+          <span class="book-spine-shadow" aria-hidden="true"></span>
+        </div>
+        <span class="book-ground-shadow" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <main class="storybook" id="archive-content" inert>
+      <div class="archive-skeleton" aria-hidden="true">
+        <div class="archive-skeleton-opening">
+          <span class="archive-skeleton-shape archive-skeleton-kicker"></span>
+          <span class="archive-skeleton-shape archive-skeleton-heading"></span>
+          <span class="archive-skeleton-shape archive-skeleton-heading archive-skeleton-heading-short"></span>
+          <div class="archive-skeleton-copy">
+            <span class="archive-skeleton-shape"></span>
+            <span class="archive-skeleton-shape archive-skeleton-copy-short"></span>
+          </div>
+        </div>
+        <div class="archive-skeleton-passage">
+          <span class="archive-skeleton-shape archive-skeleton-date"></span>
+          <span class="archive-skeleton-shape archive-skeleton-photo"></span>
+          <div class="archive-skeleton-copy">
+            <span class="archive-skeleton-shape"></span>
+            <span class="archive-skeleton-shape"></span>
+            <span class="archive-skeleton-shape archive-skeleton-copy-short"></span>
+          </div>
+        </div>
+      </div>
+      <article class="story">
+        <header class="story-opening">
+          <p class="dedication">For Jasmine Azelene</p>
+          <h1 tabindex="-1">Our story,<br><em>still unfolding.</em></h1>
+          <p class="opening-prose">A small story made of dates I keep, things I learn, and all the days still to come.</p>
+        </header>
+
+        <div class="story-text">
+          <svg class="story-thread" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
+            <path class="story-thread-track" d="M50 0 V1000"></path>
+            <path class="story-thread-progress" d="M50 0 V1000"></path>
+          </svg>
+          <span class="story-thread-bead" aria-hidden="true"></span>
+          <span class="story-thread-bead story-thread-bead--delayed" aria-hidden="true"></span>
+
+          <div class="story-passage">
+            <p class="story-date"><time datetime="2026-10-15">October 15, 2026</time></p>
+            <p>That was the day we became official—the day this story became ours. I want to remember it not just as a date, but as the beginning of all the little moments I get to keep with you.</p>
+            <p class="days-together">We've been us for <strong data-duration="days">0</strong> days, and I'm still finding new reasons to love you.</p>
+
+            <button class="story-photo photo-card align-right" type="button" aria-label="Show note: Jasmine Azelene's birthday is June 29" aria-pressed="false" data-front-label="Show Jasmine's photo again" data-back-label="Show note: Jasmine Azelene's birthday is June 29">
+              <span class="photo-card-inner">
+                <span class="photo-card-face photo-card-front">
+                  <img src="assets/photos/photo_2026-11-22_17-45-20.jpg" alt="Aze looking at the camera with a soft expression" draggable="false">
+                  <span class="photo-hint">turn over for a little detail</span>
+                </span>
+                <span class="photo-card-face photo-card-back" aria-hidden="true">
+                  <span class="photo-note-label">a little about you</span>
+                  <span class="photo-note-text">Jasmine Azelene<br>Birthday: June 29</span>
+                  <span class="photo-note-countdown">
+                    <span class="photo-note-countdown-label">next birthday in</span>
+                    <span class="photo-note-countdown-value" id="birthday-countdown">-- days · --:--:--</span>
+                  </span>
+                  <span class="photo-note-heart">♡</span>
+                </span>
+              </span>
+            </button>
+            <p>Somewhere along the way, I started collecting the small things about you. Your favorite sweet treats. The way you can make even a simple food combination feel like your own little discovery.</p>
+          </div>
+
+          <div class="story-passage">
+            <p class="story-date"><time datetime="2026-11-15">November 15, 2026</time></p>
+            <p>One month later, we celebrated our first monthsary. Another date to keep close—and another page in a story that was already filling up with reasons to love you.</p>
+
+            <button class="story-photo photo-card align-left" type="button" aria-label="Show note: Jasmine loves Biscoff and cinnamon rolls" aria-pressed="false" data-front-label="Show Jasmine's photo again" data-back-label="Show note: Jasmine loves Biscoff and cinnamon rolls">
+              <span class="photo-card-inner">
+                <span class="photo-card-face photo-card-front">
+                  <img src="assets/photos/photo_2026-11-22_17-45-21.jpg" alt="Aze in a playful pink-toned photo" draggable="false">
+                  <span class="photo-hint">turn over for a little detail</span>
+                </span>
+                <span class="photo-card-face photo-card-back" aria-hidden="true">
+                  <span class="photo-note-label">sweet tooth</span>
+                  <span class="photo-note-text">Biscoff &amp;<br>cinnamon rolls</span>
+                  <span class="photo-note-heart">♡</span>
+                </span>
+              </span>
+            </button>
+            <p>You love Biscoff and cinnamon rolls. You love watermelon, and fun food combinations. You love to eat—and I love that about you. I like learning these things, one by one, until the little details become some of my favorite parts of knowing you.</p>
+          </div>
+
+          <div class="story-passage">
+            <button class="story-photo photo-card align-right" type="button" aria-label="Show note: Jasmine loves watermelon and fun food combinations" aria-pressed="false" data-front-label="Show this photo again" data-back-label="Show note: Jasmine loves watermelon and fun food combinations">
+              <span class="photo-card-inner">
+                <span class="photo-card-face photo-card-front">
+                  <img src="assets/photos/photo_2026-11-20_22-35-50.jpg" alt="Aze in a black-and-white photo strip" loading="lazy" draggable="false">
+                  <span class="photo-hint">turn over for a little detail</span>
+                </span>
+                <span class="photo-card-face photo-card-back" aria-hidden="true">
+                  <span class="photo-note-label">favorite snack</span>
+                  <span class="photo-note-text">Watermelon,<br>and fun food combos</span>
+                  <span class="photo-note-heart">♡</span>
+                </span>
+              </span>
+            </button>
+            <p>And then there is the way you make room for all of me. Thank you for accepting me as I am. I hope you know I want to give you that same kind of love: patient, honest, and glad to be yours.</p>
+          </div>
+
+          <div class="story-passage">
+            <button class="story-photo photo-card align-left" type="button" aria-label="Show note: Jasmine loves to eat" aria-pressed="false" data-front-label="Show this photo again" data-back-label="Show note: Jasmine loves to eat">
+              <span class="photo-card-inner">
+                <span class="photo-card-face photo-card-front">
+                  <img src="assets/photos/photo_2026-11-20_22-34-55.jpg" alt="Aze smiling in a warm-toned portrait" loading="lazy" draggable="false">
+                  <span class="photo-hint">turn over for a little detail</span>
+                </span>
+                <span class="photo-card-face photo-card-back" aria-hidden="true">
+                  <span class="photo-note-label">one of my favorite things</span>
+                  <span class="photo-note-text">You love to eat,<br>and I love that about you.</span>
+                  <span class="photo-note-heart">♡</span>
+                </span>
+              </span>
+            </button>
+            <p>You don't have to be perfect to be perfect for me. You're wonderfully human, with your own quirks and imperfect days, and I love you exactly as you are. You're the most wonderful woman to me—not because you're flawless, but because you're you.</p>
+          </div>
+
+          <div class="story-passage">
+            <button class="story-photo photo-card align-right" type="button" aria-label="Show note: Thank you for accepting all of me" aria-pressed="false" data-front-label="Show this photo again" data-back-label="Show note: Thank you for accepting all of me">
+              <span class="photo-card-inner">
+                <span class="photo-card-face photo-card-front">
+                  <img src="assets/photos/photo_2026-11-20_22-38-50.jpg" alt="Aze in a rosy side-by-side portrait" loading="lazy" draggable="false">
+                  <span class="photo-hint">turn over for a little detail</span>
+                </span>
+                <span class="photo-card-face photo-card-back" aria-hidden="true">
+                  <span class="photo-note-label">from me to you</span>
+                  <span class="photo-note-text">Thank you for<br>accepting all of me.</span>
+                  <span class="photo-note-heart">♡</span>
+                </span>
+              </span>
+            </button>
+            <p class="story-ending">There isn't a last page yet. There are more ordinary days, more firsts, and more little things I haven't learned about you. This is only where our story is today. I can't wait to keep writing the rest with you.</p>
+          </div>
+        </div>
+
+        <section class="music-player is-hidden" id="music-player-panel" aria-label="Aze Archive music player" inert>
+          <div class="spotify-player" id="spotify-player">
+            <div class="player-track">
+              <button class="cd-disc" id="cd-disc" type="button" aria-label="Insert the CD and play We Fell in Love in October" aria-pressed="false">
+                <span class="disc-rings" aria-hidden="true"></span>
+                <span class="disc-label" aria-hidden="true">♡</span>
+                <span class="disc-hole" aria-hidden="true"></span>
+              </button>
+              <div class="track-copy">
+                <p class="track-title" id="track-title">We Fell in Love in October</p>
+                <p class="track-artist" id="track-artist">girl in red</p>
+              </div>
+              <button class="cd-eject" id="cd-eject" type="button" aria-label="Eject CD" title="Eject CD" disabled>⏏</button>
+            </div>
+
+            <div class="player-controls">
+              <div class="control-buttons">
+                <button class="player-icon-button" id="shuffle-button" type="button" aria-label="Shuffle off" aria-pressed="false" title="Shuffle">
+                  <span aria-hidden="true">⤨</span>
+                </button>
+                <button class="player-icon-button" id="previous-button" type="button" aria-label="Previous song" title="Previous">
+                  <span aria-hidden="true">◂|</span>
+                </button>
+                <button class="play-toggle" id="play-toggle" type="button" aria-label="Play song" aria-pressed="false">
+                  <span id="play-icon" aria-hidden="true">▶</span>
+                </button>
+                <button class="player-icon-button" id="next-button" type="button" aria-label="Next song" title="Next">
+                  <span aria-hidden="true">|▸</span>
+                </button>
+                <button class="player-icon-button repeat-button is-active" id="repeat-button" type="button" aria-label="Repeat current song is on" aria-pressed="true" title="Repeat current song">
+                  <span aria-hidden="true">↻<sup>1</sup></span>
+                </button>
+              </div>
+              <div class="progress-row">
+                <span class="time-readout" id="elapsed-time">0:00</span>
+                <input class="seek-slider" id="seek-slider" type="range" min="0" max="0" value="0" step="0.1" aria-label="Seek through song" disabled>
+                <span class="time-readout" id="total-time">0:00</span>
+              </div>
+            </div>
+
+            <div class="player-extra">
+              <span class="track-count" id="track-count">01 / 07</span>
+              <label class="volume-control">
+                <span aria-hidden="true">◖))</span>
+                <input class="volume-slider" id="volume-slider" type="range" min="0" max="1" value="0.75" step="0.01" aria-label="Volume">
+              </label>
+            </div>
+            <p class="player-status" id="player-status" role="status" aria-live="polite">Insert the CD to play. Repeat-one is on.</p>
+          </div>
+
+          <audio id="audio-player" preload="none"></audio>
+        </section>
+        <button class="player-visibility-toggle is-player-hidden" id="player-visibility-toggle" type="button" aria-label="Show CD player" aria-expanded="false" aria-controls="music-player-panel">
+          <span class="player-visibility-copy">Show player</span>
+          <span class="player-visibility-icon" aria-hidden="true">⌄</span>
+        </button>
+
+        <section class="lily-gift" aria-label="A flower for you">
+          <p class="lily-gift-kicker">one more thing, just for you</p>
+          <button class="lily-open" id="lily-open" type="button" aria-expanded="false" aria-controls="lily-stage">
+            <span>see a lily bloom</span>
+            <span aria-hidden="true">✦</span>
+          </button>
+          <p class="lily-gift-hint">Move your pointer or finger to explore.</p>
+        </section>
+        <section class="lily-stage" id="lily-stage" aria-label="A lily made of light" hidden>
+          <div class="lily-stage-toolbar">
+            <p class="lily-stage-caption">A little lily, made of light</p>
+            <div class="lily-stage-actions">
+              <button class="lily-pause" id="lily-pause" type="button" aria-label="Pause lily animation">Pause</button>
+              <button class="lily-close" id="lily-close" type="button" aria-label="Hide lily animation">×</button>
+            </div>
+          </div>
+          <canvas class="lily-canvas" id="lily-canvas" aria-hidden="true"></canvas>
+          <div class="lily-webgl-fallback" id="lily-webgl-fallback" role="status" hidden>
+            This little flower needs WebGL, which is not available in this browser.
+          </div>
+        </section>
+
+        <section class="last-page" aria-label="A letter for you">
+          <p class="last-page-intro">And whenever you need to hear it again,</p>
+          <button class="letter-toggle" type="button" aria-label="Read my letter" aria-expanded="false" aria-haspopup="dialog" aria-controls="love-note" data-open-label="Close my letter" data-closed-label="Read my letter">
+            <span class="letter-button-copy">read the letter I wrote for you</span>
+            <span aria-hidden="true">♡</span>
+          </button>
+          <dialog class="love-note" id="love-note" aria-labelledby="letter-title">
+            <button class="letter-close" type="button" aria-label="Close letter">×</button>
+            <p class="letter-salutation" id="letter-title">My love,</p>
+            <p>You don't have to be perfect to be perfect for me. You're wonderfully human, with your own little quirks and imperfect days, and I love you exactly as you are. To me, you're the most wonderful woman—not because you're flawless, but simply because you're you.</p>
+            <p class="letter-signoff">Always yours <span aria-hidden="true">♡</span></p>
+          </dialog>
+          <p class="to-be-continued">To be continued, my love. <span aria-hidden="true">♡</span></p>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>
