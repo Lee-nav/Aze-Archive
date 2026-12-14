@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#fcf8f5">
+    <meta name="theme-color" content="#fbf8f4">
     <meta name="description" content="Aze Archive — our story, still being written.">
     <title>Aze Archive</title>
     <link rel="icon" type="image/svg+xml" href="assets/decorations/coquette-bow.svg">
@@ -11,24 +11,88 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400;1,500&family=Caveat:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <script src="lily.js" defer></script>
     <script src="script.js" defer></script>
   </head>
-  <body class="book-intro-active">
-    <section class="book-intro" id="book-intro" role="dialog" aria-modal="true" aria-labelledby="book-cover-title">
-      <div class="book-stage">
-        <div class="photo-book" id="photo-book">
-          <div class="book-page-block" aria-hidden="true"></div>
-          <div class="book-back-cover" aria-hidden="true"></div>
-          <button class="photo-book-cover" id="open-photo-book" type="button" aria-label="Open The Aze Archive">
-            <span class="book-cover-inner">
-              <span class="book-cover-title" id="book-cover-title">The Aze Archive</span>
-            </span>
-          </button>
-          <span class="book-spine-shadow" aria-hidden="true"></span>
+  <body class="intro-hero-active">
+    <section class="intro-hero" id="intro-hero" aria-labelledby="intro-title">
+      <div class="intro-hero-content">
+        <h1 class="intro-title" id="intro-title">
+          <span class="intro-title-line">Entering</span>
+          <span class="intro-title-line intro-title-line--second">Aze Archive</span>
+          <svg class="intro-vines" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+            <path class="intro-vine-stem intro-vine-stem--first" pathLength="1" d="M12 193C10 153 12 103 12 67C34 64 55 64 75 68C93 72 104 94 119 111C136 130 152 130 165 109C178 89 182 66 197 63C214 60 228 78 241 98C256 121 271 133 290 124C307 116 313 98 327 98C343 98 352 117 364 134C379 155 394 159 410 146C427 132 431 103 442 96C452 89 456 112 456 134C456 157 447 178 452 197"/>
+            <path class="intro-vine-stem intro-vine-stem--second" pathLength="1" d="M430 332C443 297 458 242 471 211C475 201 481 203 485 215C500 252 516 301 531 332C545 332 557 316 570 304C585 290 598 306 610 321C627 342 648 347 667 337C684 328 687 308 702 300C718 292 732 309 746 323C763 341 781 345 799 336C816 327 821 308 836 301C851 294 865 309 878 324C895 342 915 345 933 334C949 324 953 304 970 299"/>
+            <path class="intro-vine-tendril intro-vine-tendril--first" pathLength="1" d="M76 68C67 48 47 44 37 57C30 69 44 81 55 73"/>
+            <path class="intro-vine-tendril intro-vine-tendril--second" pathLength="1" d="M166 109C157 87 169 68 186 70C200 72 200 89 189 92"/>
+            <path class="intro-vine-tendril intro-vine-tendril--third" pathLength="1" d="M571 303C579 282 602 276 615 290C626 303 614 316 602 311"/>
+            <g class="intro-vine-leaf-anchor" transform="translate(78 68)"><path class="intro-vine-leaf intro-vine-leaf--one" d="M0 0C-13-19-33-25-45-14C-39 2-20 9 0 0Z"/></g>
+            <g class="intro-vine-leaf-anchor" transform="translate(165 109)"><path class="intro-vine-leaf intro-vine-leaf--two" d="M0 0C-4 20 8 34 24 31C29 16 19 5 0 0Z"/></g>
+            <g class="intro-vine-leaf-anchor" transform="translate(290 124)"><path class="intro-vine-leaf intro-vine-leaf--three" d="M0 0C9-19 29-23 42-11C34 5 17 10 0 0Z"/></g>
+            <g class="intro-vine-leaf-anchor" transform="translate(442 96)"><path class="intro-vine-leaf intro-vine-leaf--four" d="M0 0C-1-19 14-31 29-25C33-9 20 1 0 0Z"/></g>
+            <g class="intro-vine-leaf-anchor" transform="translate(531 332)"><path class="intro-vine-leaf intro-vine-leaf--five" d="M0 0C-8-19 2-34 18-34C27-20 19-6 0 0Z"/></g>
+            <g class="intro-vine-leaf-anchor" transform="translate(702 300)"><path class="intro-vine-leaf intro-vine-leaf--six" d="M0 0C-10-18-3-35 13-38C27-26 23-11 0 0Z"/></g>
+            <g class="intro-vine-leaf-anchor" transform="translate(836 301)"><path class="intro-vine-leaf intro-vine-leaf--seven" d="M0 0C2-19 18-29 32-21C32-5 19 4 0 0Z"/></g>
+            <g class="intro-vine-flower intro-vine-flower--first" transform="translate(230 82)">
+              <g class="intro-vine-flower-bloom">
+                <g class="intro-vine-petals">
+                  <ellipse cy="-13" rx="8" ry="13"/><ellipse transform="rotate(45)" cy="-13" rx="8" ry="13"/>
+                  <ellipse transform="rotate(90)" cy="-13" rx="8" ry="13"/><ellipse transform="rotate(135)" cy="-13" rx="8" ry="13"/>
+                  <ellipse transform="rotate(180)" cy="-13" rx="8" ry="13"/><ellipse transform="rotate(225)" cy="-13" rx="8" ry="13"/>
+                  <ellipse transform="rotate(270)" cy="-13" rx="8" ry="13"/><ellipse transform="rotate(315)" cy="-13" rx="8" ry="13"/>
+                </g>
+                <circle r="8" class="intro-vine-center"/>
+              </g>
+            </g>
+            <g class="intro-vine-flower intro-vine-flower--second" transform="translate(475 211)">
+              <g class="intro-vine-flower-bloom">
+                <g class="intro-vine-petals">
+                  <ellipse cy="-11" rx="7" ry="11"/><ellipse transform="rotate(45)" cy="-11" rx="7" ry="11"/>
+                  <ellipse transform="rotate(90)" cy="-11" rx="7" ry="11"/><ellipse transform="rotate(135)" cy="-11" rx="7" ry="11"/>
+                  <ellipse transform="rotate(180)" cy="-11" rx="7" ry="11"/><ellipse transform="rotate(225)" cy="-11" rx="7" ry="11"/>
+                  <ellipse transform="rotate(270)" cy="-11" rx="7" ry="11"/><ellipse transform="rotate(315)" cy="-11" rx="7" ry="11"/>
+                </g>
+                <circle r="7" class="intro-vine-center"/>
+              </g>
+            </g>
+            <g class="intro-vine-flower intro-vine-flower--third" transform="translate(746 323)">
+              <g class="intro-vine-flower-bloom">
+                <g class="intro-vine-petals">
+                  <ellipse cy="-9" rx="6" ry="9"/><ellipse transform="rotate(45)" cy="-9" rx="6" ry="9"/>
+                  <ellipse transform="rotate(90)" cy="-9" rx="6" ry="9"/><ellipse transform="rotate(135)" cy="-9" rx="6" ry="9"/>
+                  <ellipse transform="rotate(180)" cy="-9" rx="6" ry="9"/><ellipse transform="rotate(225)" cy="-9" rx="6" ry="9"/>
+                  <ellipse transform="rotate(270)" cy="-9" rx="6" ry="9"/><ellipse transform="rotate(315)" cy="-9" rx="6" ry="9"/>
+                </g>
+                <circle r="6" class="intro-vine-center"/>
+              </g>
+            </g>
+          </svg>
+        </h1>
+        <div class="intro-love-languages-entry">
+          <p class="intro-love-languages" aria-label="I love you in twenty languages">
+            <span lang="en">I love you</span>
+            <span lang="tl">Mahal kita</span>
+            <span lang="es">Te amo</span>
+            <span lang="fr">Je t’aime</span>
+            <span lang="ja">愛してる</span>
+            <span lang="ko">사랑해</span>
+            <span lang="zh">我爱你</span>
+            <span lang="ar">أحبك</span>
+            <span lang="hi">मुझे तुमसे प्यार है</span>
+            <span lang="it">Ti amo</span>
+            <span lang="de">Ich liebe dich</span>
+            <span lang="pt">Eu te amo</span>
+            <span lang="ru">Я тебя люблю</span>
+            <span lang="el">Σ’ αγαπώ</span>
+            <span lang="tr">Seni seviyorum</span>
+            <span lang="nl">Ik hou van jou</span>
+            <span lang="sw">Nakupenda</span>
+            <span lang="vi">Anh yêu em</span>
+            <span lang="th">ผมรักคุณ</span>
+            <span lang="id">Aku cinta kamu</span>
+          </p>
         </div>
-        <span class="book-ground-shadow" aria-hidden="true"></span>
       </div>
+      <button class="intro-skip" id="skip-intro" type="button">Skip intro <span aria-hidden="true">↗</span></button>
     </section>
 
     <main class="storybook" id="archive-content" inert>
@@ -55,18 +119,14 @@
       <article class="story">
         <header class="story-opening">
           <p class="dedication">For Jasmine Azelene</p>
-          <h1 tabindex="-1">Our story,<br><em>still unfolding.</em></h1>
+          <h1 tabindex="-1">
+            <span class="story-title-line">Our story,</span>
+            <span class="story-title-line"><em>still unfolding.</em></span>
+          </h1>
           <p class="opening-prose">A small story made of dates I keep, things I learn, and all the days still to come.</p>
         </header>
 
         <div class="story-text">
-          <svg class="story-thread" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
-            <path class="story-thread-track" d="M50 0 V1000"></path>
-            <path class="story-thread-progress" d="M50 0 V1000"></path>
-          </svg>
-          <span class="story-thread-bead" aria-hidden="true"></span>
-          <span class="story-thread-bead story-thread-bead--delayed" aria-hidden="true"></span>
-
           <div class="story-passage">
             <p class="story-date"><time datetime="2026-10-15">October 15, 2026</time></p>
             <p>That was the day we became official—the day this story became ours. I want to remember it not just as a date, but as the beginning of all the little moments I get to keep with you.</p>
@@ -76,7 +136,6 @@
               <span class="photo-card-inner">
                 <span class="photo-card-face photo-card-front">
                   <img src="assets/photos/photo_2026-11-22_17-45-20.jpg" alt="Aze looking at the camera with a soft expression" draggable="false">
-                  <span class="photo-hint">turn over for a little detail</span>
                 </span>
                 <span class="photo-card-face photo-card-back" aria-hidden="true">
                   <span class="photo-note-label">a little about you</span>
@@ -96,70 +155,35 @@
             <p class="story-date"><time datetime="2026-11-15">November 15, 2026</time></p>
             <p>One month later, we celebrated our first monthsary. Another date to keep close—and another page in a story that was already filling up with reasons to love you.</p>
 
-            <button class="story-photo photo-card align-left" type="button" aria-label="Show note: Jasmine loves Biscoff and cinnamon rolls" aria-pressed="false" data-front-label="Show Jasmine's photo again" data-back-label="Show note: Jasmine loves Biscoff and cinnamon rolls">
-              <span class="photo-card-inner">
-                <span class="photo-card-face photo-card-front">
-                  <img src="assets/photos/photo_2026-11-22_17-45-21.jpg" alt="Aze in a playful pink-toned photo" draggable="false">
-                  <span class="photo-hint">turn over for a little detail</span>
-                </span>
-                <span class="photo-card-face photo-card-back" aria-hidden="true">
-                  <span class="photo-note-label">sweet tooth</span>
-                  <span class="photo-note-text">Biscoff &amp;<br>cinnamon rolls</span>
-                  <span class="photo-note-heart">♡</span>
-                </span>
-              </span>
-            </button>
-            <p>You love Biscoff and cinnamon rolls. You love watermelon, and fun food combinations. You love to eat—and I love that about you. I like learning these things, one by one, until the little details become some of my favorite parts of knowing you.</p>
+            <figure class="story-photo align-left">
+              <img src="assets/photos/photo_2026-11-22_17-45-21.jpg" alt="Aze in a playful pink-toned photo" draggable="false">
+            </figure>
+            <p>I love discovering all the little things about you. Your love for Biscoff and cinnamon rolls, your fondness for watermelon, and your enjoyment of trying all sorts of fun food combinations. You simply love food, and honestly, I find that endearing. I love getting to know you through these little details, learning something new about you each time, until even the smallest things become some of my favorite things about you.</p>
           </div>
 
           <div class="story-passage">
-            <button class="story-photo photo-card align-right" type="button" aria-label="Show note: Jasmine loves watermelon and fun food combinations" aria-pressed="false" data-front-label="Show this photo again" data-back-label="Show note: Jasmine loves watermelon and fun food combinations">
-              <span class="photo-card-inner">
-                <span class="photo-card-face photo-card-front">
-                  <img src="assets/photos/photo_2026-11-20_22-35-50.jpg" alt="Aze in a black-and-white photo strip" loading="lazy" draggable="false">
-                  <span class="photo-hint">turn over for a little detail</span>
-                </span>
-                <span class="photo-card-face photo-card-back" aria-hidden="true">
-                  <span class="photo-note-label">favorite snack</span>
-                  <span class="photo-note-text">Watermelon,<br>and fun food combos</span>
-                  <span class="photo-note-heart">♡</span>
-                </span>
-              </span>
-            </button>
-            <p>And then there is the way you make room for all of me. Thank you for accepting me as I am. I hope you know I want to give you that same kind of love: patient, honest, and glad to be yours.</p>
+            <p class="story-date"><time datetime="2026-12-15">December 15, 2026</time></p>
+            <p>Today marks our second monthsary. Two months of us, and another date I want to keep close as our story continues to unfold.</p>
           </div>
 
           <div class="story-passage">
-            <button class="story-photo photo-card align-left" type="button" aria-label="Show note: Jasmine loves to eat" aria-pressed="false" data-front-label="Show this photo again" data-back-label="Show note: Jasmine loves to eat">
-              <span class="photo-card-inner">
-                <span class="photo-card-face photo-card-front">
-                  <img src="assets/photos/photo_2026-11-20_22-34-55.jpg" alt="Aze smiling in a warm-toned portrait" loading="lazy" draggable="false">
-                  <span class="photo-hint">turn over for a little detail</span>
-                </span>
-                <span class="photo-card-face photo-card-back" aria-hidden="true">
-                  <span class="photo-note-label">one of my favorite things</span>
-                  <span class="photo-note-text">You love to eat,<br>and I love that about you.</span>
-                  <span class="photo-note-heart">♡</span>
-                </span>
-              </span>
-            </button>
-            <p>You don't have to be perfect to be perfect for me. You're wonderfully human, with your own quirks and imperfect days, and I love you exactly as you are. You're the most wonderful woman to me—not because you're flawless, but because you're you.</p>
+            <figure class="story-photo align-right">
+              <img src="assets/photos/photo_2026-11-20_22-35-50.jpg" alt="Aze in a black-and-white photo strip" loading="lazy" draggable="false">
+            </figure>
+            <p>And then there's the way you accept every part of me without making me feel like I have to be someone else. Thank you for loving me as I am, even with all my flaws and shortcomings. I hope you know that I want to give you that same kind of love, one that is patient, genuine, understanding, and always chooses you. I want you to feel as accepted, appreciated, and loved as you make me feel.</p>
           </div>
 
           <div class="story-passage">
-            <button class="story-photo photo-card align-right" type="button" aria-label="Show note: Thank you for accepting all of me" aria-pressed="false" data-front-label="Show this photo again" data-back-label="Show note: Thank you for accepting all of me">
-              <span class="photo-card-inner">
-                <span class="photo-card-face photo-card-front">
-                  <img src="assets/photos/photo_2026-11-20_22-38-50.jpg" alt="Aze in a rosy side-by-side portrait" loading="lazy" draggable="false">
-                  <span class="photo-hint">turn over for a little detail</span>
-                </span>
-                <span class="photo-card-face photo-card-back" aria-hidden="true">
-                  <span class="photo-note-label">from me to you</span>
-                  <span class="photo-note-text">Thank you for<br>accepting all of me.</span>
-                  <span class="photo-note-heart">♡</span>
-                </span>
-              </span>
-            </button>
+            <figure class="story-photo align-left">
+              <img src="assets/photos/photo_2026-11-20_22-34-55.jpg" alt="Aze smiling in a warm-toned portrait" loading="lazy" draggable="false">
+            </figure>
+            <p>You don't have to be perfect to be everything I could ever want. You're human, with your own little quirks, flaws, and difficult days, and I wouldn't change a thing about that. I love you for who you are, not for who you think you need to be. To me, you're the most wonderful woman in this world, not because you never make mistakes or have imperfections, but simply because you're you.</p>
+          </div>
+
+          <div class="story-passage">
+            <figure class="story-photo story-photo--ending align-right">
+              <img src="assets/photos/photo_2026-11-20_22-38-50.jpg" alt="Aze in a rosy side-by-side portrait" loading="lazy" draggable="false">
+            </figure>
             <p class="story-ending">There isn't a last page yet. There are more ordinary days, more firsts, and more little things I haven't learned about you. This is only where our story is today. I can't wait to keep writing the rest with you.</p>
           </div>
         </div>
@@ -205,7 +229,7 @@
             </div>
 
             <div class="player-extra">
-              <span class="track-count" id="track-count">01 / 07</span>
+              <span class="track-count" id="track-count">01 / 15</span>
               <label class="volume-control">
                 <span aria-hidden="true">◖))</span>
                 <input class="volume-slider" id="volume-slider" type="range" min="0" max="1" value="0.75" step="0.01" aria-label="Volume">
@@ -216,47 +240,46 @@
 
           <audio id="audio-player" preload="none"></audio>
         </section>
-        <button class="player-visibility-toggle is-player-hidden" id="player-visibility-toggle" type="button" aria-label="Show CD player" aria-expanded="false" aria-controls="music-player-panel">
-          <span class="player-visibility-copy">Show player</span>
-          <span class="player-visibility-icon" aria-hidden="true">⌄</span>
-        </button>
-
-        <section class="lily-gift" aria-label="A flower for you">
-          <p class="lily-gift-kicker">one more thing, just for you</p>
-          <button class="lily-open" id="lily-open" type="button" aria-expanded="false" aria-controls="lily-stage">
-            <span>see a lily bloom</span>
-            <span aria-hidden="true">✦</span>
+        <div class="bottom-actions is-player-hidden" id="bottom-actions">
+          <button class="letters-toggle" id="letters-toggle" type="button" aria-label="Letters" aria-expanded="false" aria-controls="letter-dialog">
+            <span>Letters</span>
+            <span class="letters-toggle-icon" aria-hidden="true">⌄</span>
           </button>
-          <p class="lily-gift-hint">Move your pointer or finger to explore.</p>
-        </section>
-        <section class="lily-stage" id="lily-stage" aria-label="A lily made of light" hidden>
-          <div class="lily-stage-toolbar">
-            <p class="lily-stage-caption">A little lily, made of light</p>
-            <div class="lily-stage-actions">
-              <button class="lily-pause" id="lily-pause" type="button" aria-label="Pause lily animation">Pause</button>
-              <button class="lily-close" id="lily-close" type="button" aria-label="Hide lily animation">×</button>
-            </div>
-          </div>
-          <canvas class="lily-canvas" id="lily-canvas" aria-hidden="true"></canvas>
-          <div class="lily-webgl-fallback" id="lily-webgl-fallback" role="status" hidden>
-            This little flower needs WebGL, which is not available in this browser.
-          </div>
-        </section>
-
-        <section class="last-page" aria-label="A letter for you">
-          <p class="last-page-intro">And whenever you need to hear it again,</p>
-          <button class="letter-toggle" type="button" aria-label="Read my letter" aria-expanded="false" aria-haspopup="dialog" aria-controls="love-note" data-open-label="Close my letter" data-closed-label="Read my letter">
-            <span class="letter-button-copy">read the letter I wrote for you</span>
-            <span aria-hidden="true">♡</span>
+          <button class="player-visibility-toggle is-player-hidden" id="player-visibility-toggle" type="button" aria-label="Show CD player" aria-expanded="false" aria-controls="music-player-panel">
+            <span class="player-visibility-copy">Show player</span>
+            <span class="player-visibility-icon" aria-hidden="true">⌄</span>
           </button>
-          <dialog class="love-note" id="love-note" aria-labelledby="letter-title">
-            <button class="letter-close" type="button" aria-label="Close letter">×</button>
-            <p class="letter-salutation" id="letter-title">My love,</p>
-            <p>You don't have to be perfect to be perfect for me. You're wonderfully human, with your own little quirks and imperfect days, and I love you exactly as you are. To me, you're the most wonderful woman—not because you're flawless, but simply because you're you.</p>
-            <p class="letter-signoff">Always yours <span aria-hidden="true">♡</span></p>
-          </dialog>
-          <p class="to-be-continued">To be continued, my love. <span aria-hidden="true">♡</span></p>
-        </section>
+        </div>
+        <dialog class="letter-dialog" id="letter-dialog" aria-labelledby="letter-heading-1">
+          <nav class="letter-navigation" aria-label="Letter navigation">
+            <button class="letter-nav-button" id="previous-letter" type="button" aria-label="Previous letter" disabled>‹</button>
+            <span id="letter-position" aria-live="polite">1 / 2</span>
+            <button class="letter-nav-button" id="next-letter" type="button" aria-label="Next letter">›</button>
+          </nav>
+          <article class="letter-entry" aria-labelledby="letter-heading-1">
+            <p class="letter-greeting" id="letter-heading-1" tabindex="-1" autofocus>My Dearest,</p>
+            <p>Out of all the people this world has created,<br>
+              with all the roads I could have taken,<br>
+              and all the lives I could have lived,<br>
+              some impossible miracle of timing allowed my story to cross paths with yours.</p>
+            <p>And if I spend the rest of my life<br>
+              searching for a word greater than lucky,<br>
+              I still don't think it would be enough to explain what you are to me.</p>
+            <p class="letter-signoff">With all my love.</p>
+            <time class="letter-date" datetime="2026-12-15">12/15/26</time>
+          </article>
+          <article class="letter-entry" aria-labelledby="letter-heading-2" hidden>
+            <p class="letter-greeting" id="letter-heading-2">My Dearest,</p>
+            <p>I don't think you realize how much your presence has changed me. Before you, I never really understood how much one person could influence the way I see life. But somehow, you came into my world and made me want to become someone better.</p>
+            <p>You gave me reasons to look forward to tomorrow, reasons to keep going, and reasons to believe that there is still so much worth experiencing. You made ordinary days feel meaningful just by being part of them.</p>
+            <p>I don't want to become a better person only for myself. I want to grow into someone who can give you the same comfort, happiness, and love that you have brought into my life.</p>
+            <p>Thank you for being part of my story. You have made my life more meaningful in ways I could never fully explain.</p>
+            <p class="letter-signoff">With all my love.</p>
+            <time class="letter-date" datetime="2026-12-15">12/15/26</time>
+          </article>
+          <button class="letter-close" id="letter-close" type="button">close letter</button>
+        </dialog>
+        <p class="to-be-continued">To be continued, my love. <span aria-hidden="true">♡</span></p>
       </article>
     </main>
   </body>

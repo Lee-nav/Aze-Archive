@@ -8,128 +8,17 @@ rootElement.style.scrollBehavior = inlineScrollBehavior;
 
 const photoCards = document.querySelectorAll(".photo-card");
 const revealItems = document.querySelectorAll(".story-passage");
-const storyText = document.querySelector(".story-text");
-const storyThreadPath = document.querySelector(".story-thread-progress");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const bookIntro = document.querySelector("#book-intro");
-const openBookButton = document.querySelector("#open-photo-book");
-const photoBook = document.querySelector("#photo-book");
+const introHero = document.querySelector("#intro-hero");
+const skipIntroButton = document.querySelector("#skip-intro");
 const archiveContent = document.querySelector("#archive-content");
 const archiveHeading = document.querySelector(".story-opening h1");
+const archiveOpening = document.querySelector(".story-opening");
+let storyMotionInitialized = false;
 
-const isEditableTarget = (target) => target instanceof Element
-  && Boolean(target.closest("input, textarea, select, [contenteditable]"));
-const clipboardShortcuts = new Set(["a", "c", "v", "x"]);
-
-["copy", "cut", "paste"].forEach((eventName) => {
-  document.addEventListener(eventName, (event) => {
-    if (!isEditableTarget(event.target)) event.preventDefault();
-  });
-});
-
-document.addEventListener("keydown", (event) => {
-  if (isEditableTarget(event.target)) return;
-  const key = event.key.toLowerCase();
-  const usesClipboardModifier = (event.ctrlKey || event.metaKey) && clipboardShortcuts.has(key);
-  const usesLegacyClipboardShortcut = event.key === "Insert" && (event.ctrlKey || event.shiftKey);
-  if (usesClipboardModifier || usesLegacyClipboardShortcut) event.preventDefault();
-});
-
-openBookButton.focus({ preventScroll: true });
-
-function playBookOpeningSound() {
-  if (!("AudioContext" in window)) return;
-
-  const audioContext = new AudioContext();
-  const duration = 1.05;
-  const buffer = audioContext.createBuffer(1, Math.ceil(audioContext.sampleRate * duration), audioContext.sampleRate);
-  const samples = buffer.getChannelData(0);
-  for (let index = 0; index < samples.length; index += 1) {
-    const fade = 1 - index / samples.length;
-    samples[index] = (Math.random() * 2 - 1) * fade;
-  }
-
-  const source = audioContext.createBufferSource();
-  const filter = audioContext.createBiquadFilter();
-  const volume = audioContext.createGain();
-  const now = audioContext.currentTime;
-
-  source.buffer = buffer;
-  filter.type = "bandpass";
-  filter.frequency.setValueAtTime(780, now);
-  filter.frequency.exponentialRampToValueAtTime(2400, now + 0.3);
-  filter.frequency.exponentialRampToValueAtTime(900, now + duration);
-  filter.Q.setValueAtTime(0.55, now);
-  volume.gain.setValueAtTime(0.0001, now);
-  volume.gain.linearRampToValueAtTime(0.045, now + 0.12);
-  volume.gain.setValueAtTime(0.027, now + 0.34);
-  volume.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-  source.connect(filter);
-  filter.connect(volume);
-  volume.connect(audioContext.destination);
-  source.addEventListener("ended", () => audioContext.close(), { once: true });
-  source.start(now);
-  source.stop(now + duration);
-}
-
-function isSlowNetwork() {
-  const connection = navigator.connection;
-  if (!navigator.onLine || !connection) return false;
-  return connection.effectiveType === "slow-2g"
-    || connection.effectiveType === "2g"
-    || connection.rtt >= 1000
-    || (connection.downlink > 0 && connection.downlink < 0.5);
-}
-
-openBookButton.addEventListener("click", () => {
-  if (bookIntro.classList.contains("is-opening")) return;
-  playBookOpeningSound();
-  if (reducedMotion) {
-    bookIntro.hidden = true;
-    archiveContent.inert = false;
-    document.body.classList.remove("book-intro-active");
-    archiveHeading.focus({ preventScroll: true });
-    return;
-  }
-  document.body.classList.add("book-opening");
-  if (isSlowNetwork()) archiveContent.classList.add("is-skeleton-loading");
-  bookIntro.classList.add("is-opening");
-});
-
-bookIntro.addEventListener("keydown", (event) => {
-  if (event.key === "Tab") {
-    event.preventDefault();
-    openBookButton.focus();
-  }
-});
-
-bookIntro.addEventListener("pointermove", (event) => {
-  if (reducedMotion || bookIntro.classList.contains("is-opening") || event.pointerType !== "mouse") return;
-  const bounds = photoBook.getBoundingClientRect();
-  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-  photoBook.style.setProperty("--book-tilt-x", `${-y * 5}deg`);
-  photoBook.style.setProperty("--book-tilt-y", `${x * 7}deg`);
-});
-
-bookIntro.addEventListener("pointerleave", () => {
-  photoBook.style.setProperty("--book-tilt-x", "0deg");
-  photoBook.style.setProperty("--book-tilt-y", "0deg");
-});
-
-bookIntro.addEventListener("animationend", (event) => {
-  if (event.target === bookIntro && event.animationName === "book-intro-open" && bookIntro.classList.contains("is-opening")) {
-    bookIntro.hidden = true;
-    document.body.classList.remove("book-intro-active", "book-opening");
-    archiveContent.classList.remove("is-skeleton-loading");
-    archiveContent.inert = false;
-    archiveHeading.focus({ preventScroll: true });
-  }
-});
-
-if (reducedMotion) {
-  revealItems.forEach((item) => item.classList.add("is-visible"));
-} else {
+function initializeStoryMotion() {
+  if (storyMotionInitialized || reducedMotion) return;
+  storyMotionInitialized = true;
   document.documentElement.classList.add("motion-ready");
 
   if ("IntersectionObserver" in window) {
@@ -147,74 +36,75 @@ if (reducedMotion) {
     revealItems.forEach((item) => item.classList.add("is-visible"));
   }
 
-  const threadLength = storyThreadPath.getTotalLength();
-  storyThreadPath.style.strokeDasharray = String(threadLength);
+  const updateScrollDepth = () => {
+    const viewportHeight = window.innerHeight;
 
-  const updateThread = () => {
-    const bounds = storyText.getBoundingClientRect();
-    const progress = Math.min(1, Math.max(0, (window.innerHeight - bounds.top) / bounds.height));
-    storyThreadPath.style.strokeDashoffset = String(threadLength * (1 - progress));
-  };
+    revealItems.forEach((passage) => {
+      if (!passage.classList.contains("is-visible")) return;
 
-  let threadUpdateScheduled = false;
-  const scheduleThreadUpdate = () => {
-    if (!threadUpdateScheduled) {
-      threadUpdateScheduled = true;
-      window.requestAnimationFrame(() => {
-        updateThread();
-        threadUpdateScheduled = false;
-      });
-    }
-  };
-
-  updateThread();
-  window.addEventListener("scroll", scheduleThreadUpdate, { passive: true });
-  window.addEventListener("resize", scheduleThreadUpdate);
-  window.addEventListener("load", scheduleThreadUpdate, { once: true });
-  if ("ResizeObserver" in window) {
-    const threadResizeObserver = new ResizeObserver(scheduleThreadUpdate);
-    threadResizeObserver.observe(storyText);
-  }
-
-  const threadBeads = [...storyText.querySelectorAll(".story-thread-bead")];
-  const timelineDots = [...storyText.querySelectorAll(".story-date")];
-  const previousCollisions = new Set();
-
-  const checkThreadCollisions = () => {
-    const currentCollisions = new Set();
-
-    threadBeads.forEach((bead, beadIndex) => {
-      const beadBounds = bead.getBoundingClientRect();
-      const beadX = beadBounds.left + beadBounds.width / 2;
-      const beadY = beadBounds.top + beadBounds.height / 2;
-
-      timelineDots.forEach((dot, dotIndex) => {
-        const dotBounds = dot.getBoundingClientRect();
-        const dotStyle = window.getComputedStyle(dot, "::before");
-        const dotSize = parseFloat(dotStyle.width);
-        const dotX = dotBounds.left + parseFloat(dotStyle.left) + dotSize / 2;
-        const dotY = dotBounds.top + parseFloat(dotStyle.top) + dotSize / 2;
-        const collisionKey = `${beadIndex}:${dotIndex}`;
-        const collisionDistance = (dotSize + beadBounds.width) / 2 + 2;
-
-        if (Math.hypot(beadX - dotX, beadY - dotY) <= collisionDistance) {
-          currentCollisions.add(collisionKey);
-          if (!previousCollisions.has(collisionKey)) {
-            dot.classList.remove("thread-impact");
-            void dot.offsetWidth;
-            dot.classList.add("thread-impact");
-            window.setTimeout(() => dot.classList.remove("thread-impact"), 900);
-          }
-        }
+      passage.querySelectorAll(".story-photo").forEach((photo) => {
+        const photoBounds = photo.getBoundingClientRect();
+        const photoOffset = (photoBounds.top + photoBounds.height / 2 - viewportHeight / 2) / viewportHeight;
+      photo.style.setProperty("--photo-scroll-y", `${Math.min(24, Math.max(-24, photoOffset * -36))}px`);
       });
     });
-
-    previousCollisions.clear();
-    currentCollisions.forEach((collision) => previousCollisions.add(collision));
-    window.requestAnimationFrame(checkThreadCollisions);
   };
 
-  window.requestAnimationFrame(checkThreadCollisions);
+  let scrollDepthScheduled = false;
+  const scheduleScrollDepth = () => {
+    if (scrollDepthScheduled) return;
+    scrollDepthScheduled = true;
+    window.requestAnimationFrame(() => {
+      updateScrollDepth();
+      scrollDepthScheduled = false;
+    });
+  };
+
+  updateScrollDepth();
+  window.addEventListener("scroll", scheduleScrollDepth, { passive: true });
+  window.addEventListener("resize", scheduleScrollDepth);
+}
+
+function revealArchive() {
+  if (introHero.hidden) return;
+  introHero.hidden = true;
+  document.body.classList.remove("intro-hero-active");
+  archiveContent.classList.remove("is-skeleton-loading");
+  archiveContent.inert = false;
+  archiveOpening.classList.add("is-entering");
+  initializeStoryMotion();
+  archiveHeading.focus({ preventScroll: true });
+}
+
+skipIntroButton.addEventListener("click", revealArchive);
+
+function isSlowNetwork() {
+  const connection = navigator.connection;
+  if (!navigator.onLine || !connection) return false;
+  return connection.effectiveType === "slow-2g"
+    || connection.effectiveType === "2g"
+    || connection.rtt >= 1000
+    || (connection.downlink > 0 && connection.downlink < 0.5);
+}
+
+introHero.addEventListener("animationend", (event) => {
+  if (event.target === introHero && event.animationName === "intro-hero-dismiss" && introHero.classList.contains("is-opening")) {
+    revealArchive();
+  }
+});
+
+if (reducedMotion) {
+  introHero.hidden = true;
+  archiveContent.inert = false;
+  document.body.classList.remove("intro-hero-active");
+  archiveHeading.focus({ preventScroll: true });
+} else {
+  if (isSlowNetwork()) archiveContent.classList.add("is-skeleton-loading");
+  introHero.classList.add("is-opening");
+}
+
+if (reducedMotion) {
+  revealItems.forEach((item) => item.classList.add("is-visible"));
 }
 
 const daysTogether = document.querySelector("[data-duration='days']");
@@ -253,10 +143,6 @@ updateBirthdayCountdown();
 setInterval(updateBirthdayCountdown, 1000);
 
 photoCards.forEach((button) => {
-  ["contextmenu", "dragstart"].forEach((eventName) => {
-    button.addEventListener(eventName, (event) => event.preventDefault());
-  });
-
   button.addEventListener("click", () => {
     const isFlipped = button.classList.toggle("is-flipped");
     button.setAttribute("aria-pressed", String(isFlipped));
@@ -264,91 +150,56 @@ photoCards.forEach((button) => {
   });
 });
 
-const lilyOpen = document.querySelector("#lily-open");
-const lilyStage = document.querySelector("#lily-stage");
-const lilyCanvas = document.querySelector("#lily-canvas");
-const lilyFallback = document.querySelector("#lily-webgl-fallback");
-const lilyClose = document.querySelector("#lily-close");
-const lilyPause = document.querySelector("#lily-pause");
-let lilyScene;
+const lettersToggle = document.querySelector("#letters-toggle");
+const letterDialog = document.querySelector("#letter-dialog");
+const letterClose = document.querySelector("#letter-close");
+const letterEntries = [...letterDialog.querySelectorAll(".letter-entry")];
+const letterPosition = document.querySelector("#letter-position");
+const previousLetterButton = document.querySelector("#previous-letter");
+const nextLetterButton = document.querySelector("#next-letter");
+let activeLetterIndex = 0;
 
-function updateLilyPauseControl(paused) {
-  lilyPause.textContent = paused ? "Play" : "Pause";
-  lilyPause.setAttribute("aria-label", `${paused ? "Play" : "Pause"} lily animation`);
-}
+const updateLetterNavigation = () => {
+  letterEntries.forEach((entry, index) => {
+    entry.hidden = index !== activeLetterIndex;
+  });
+  previousLetterButton.disabled = activeLetterIndex === 0;
+  nextLetterButton.disabled = activeLetterIndex === letterEntries.length - 1;
+  letterPosition.textContent = `${activeLetterIndex + 1} / ${letterEntries.length}`;
+  letterDialog.setAttribute("aria-labelledby", letterEntries[activeLetterIndex].querySelector(".letter-greeting").id);
+  letterDialog.scrollTop = 0;
+};
 
-lilyOpen.addEventListener("click", () => {
-  lilyStage.hidden = false;
-  lilyOpen.setAttribute("aria-expanded", "true");
-  if (!lilyScene) lilyScene = window.createLilyScene(lilyCanvas, lilyFallback, updateLilyPauseControl);
-  else lilyScene.setActive(true);
-});
-
-lilyClose.addEventListener("click", () => {
-  lilyStage.hidden = true;
-  lilyOpen.setAttribute("aria-expanded", "false");
-  lilyScene?.setActive(false);
-  lilyOpen.focus();
-});
-lilyPause.addEventListener("click", () => lilyScene?.togglePause());
-
-const letterToggle = document.querySelector(".letter-toggle");
-const loveNote = document.querySelector("#love-note");
-const letterButtonCopy = letterToggle.querySelector(".letter-button-copy");
-
-letterToggle.addEventListener("click", () => {
-  if (loveNote.open) {
-    closeLetter();
+lettersToggle.addEventListener("click", () => {
+  if (letterDialog.open) {
+    letterDialog.close();
   } else {
-    loveNote.showModal();
-    letterToggle.setAttribute("aria-expanded", "true");
-    letterToggle.setAttribute("aria-label", letterToggle.dataset.openLabel);
-    letterButtonCopy.textContent = "close the letter";
+    letterDialog.showModal();
+    letterDialog.scrollTop = 0;
+    lettersToggle.setAttribute("aria-expanded", "true");
   }
 });
-
-const letterClose = loveNote.querySelector(".letter-close");
-
-function resetLetterButton() {
-  letterToggle.setAttribute("aria-expanded", "false");
-  letterToggle.setAttribute("aria-label", letterToggle.dataset.closedLabel);
-  letterButtonCopy.textContent = "read the letter I wrote for you";
-}
-
-function closeLetter() {
-  if (!loveNote.open || loveNote.classList.contains("is-closing")) return;
-  loveNote.classList.add("is-closing");
-}
-
-letterClose.addEventListener("click", closeLetter);
-loveNote.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    event.preventDefault();
-    closeLetter();
-  }
+previousLetterButton.addEventListener("click", () => {
+  if (activeLetterIndex === 0) return;
+  activeLetterIndex -= 1;
+  updateLetterNavigation();
 });
-loveNote.addEventListener("cancel", (event) => {
-  event.preventDefault();
-  closeLetter();
+nextLetterButton.addEventListener("click", () => {
+  if (activeLetterIndex === letterEntries.length - 1) return;
+  activeLetterIndex += 1;
+  updateLetterNavigation();
 });
-loveNote.addEventListener("click", (event) => {
-  if (event.target === loveNote) closeLetter();
-});
-loveNote.addEventListener("animationend", (event) => {
-  if (event.target === loveNote && event.animationName === "letter-modal-out") loveNote.close();
-});
-loveNote.addEventListener("close", () => {
-  loveNote.classList.remove("is-closing");
-  resetLetterButton();
-});
+letterClose.addEventListener("click", () => letterDialog.close());
+letterDialog.addEventListener("close", () => lettersToggle.setAttribute("aria-expanded", "false"));
 
 const musicPlayerPanel = document.querySelector("#music-player-panel");
+const bottomActions = document.querySelector("#bottom-actions");
 const playerVisibilityToggle = document.querySelector("#player-visibility-toggle");
 const playerVisibilityCopy = playerVisibilityToggle.querySelector(".player-visibility-copy");
 musicPlayerPanel.inert = true;
 
 const positionPlayerVisibilityToggle = () => {
-  playerVisibilityToggle.style.setProperty("--player-panel-height", `${musicPlayerPanel.offsetHeight}px`);
+  bottomActions.style.setProperty("--player-panel-height", `${musicPlayerPanel.offsetHeight}px`);
 };
 
 positionPlayerVisibilityToggle();
@@ -368,6 +219,7 @@ playerVisibilityToggle.addEventListener("click", () => {
     musicPlayerPanel.classList.add("is-hidden");
   }
   musicPlayerPanel.inert = !isVisible;
+  bottomActions.classList.toggle("is-player-hidden", !isVisible);
   playerVisibilityToggle.classList.toggle("is-player-hidden", !isVisible);
   playerVisibilityToggle.setAttribute("aria-expanded", String(isVisible));
   playerVisibilityToggle.setAttribute("aria-label", `${isVisible ? "Hide" : "Show"} CD player`);
@@ -407,6 +259,14 @@ const tracks = [
   { title: "love.", artist: "wave to earth", src: "assets/audio/wave to earth - love. (Official Lyric Video).mp3" },
   { title: "Old Love", artist: "Yuji Putri Dahlia", src: "assets/audio/Old Love - Yuji Putri Dahlia (Official Lyrics Video).mp3" },
   { title: "Pwede Ka Ba", artist: "Frank Ely", src: "assets/audio/FRANK ELY - Pwede Ka Ba (Lyric Video).mp3" },
+  { title: "K.", artist: "Cigarettes After Sex", src: "assets/audio/K. - Cigarettes After Sex.mp3" },
+  { title: "Pinipili", artist: "MATÉO", src: "assets/audio/MATE\u0301O - Pinipili (Official Lyric Video).mp3" },
+  { title: "blue", artist: "yung kai", src: "assets/audio/yung kai - blue (official music video).mp3" },
+  { title: "18", artist: "One Direction", src: "assets/audio/One Direction - 18 (Audio).mp3" },
+  { title: "I Thought I Saw Your Face Today", artist: "She & Him", src: "assets/audio/She & Him - I Thought I Saw Your Face Today (Official Lyric Video).mp3" },
+  { title: "Passenger Seat", artist: "Stephen Speaks", src: "assets/audio/Passenger Seat - Stephen Speaks (Lyrics) _.mp3" },
+  { title: "Heaven", artist: "Bryan Adams", src: "assets/audio/Bryan Adams - Heaven (Official Music Video).mp3" },
+  { title: "Can't Help Falling in Love", artist: "Elvis Presley with The Royal Philharmonic Orchestra", src: "assets/audio/Cant Help Falling In Love (with The Royal Philharmonic Orchestra).mp3" },
 ];
 
 let currentTrackIndex = 0;
@@ -508,11 +368,12 @@ function formatTime(seconds) {
 
 function updateTrackDetails() {
   const track = tracks[currentTrackIndex];
+  const isCurrentTrackPlaying = loadedTrackIndex === currentTrackIndex && !audioPlayer.paused;
   trackTitle.textContent = track.title;
   trackArtist.textContent = track.artist;
   trackCount.textContent = `${String(currentTrackIndex + 1).padStart(2, "0")} / ${String(tracks.length).padStart(2, "0")}`;
   cdDisc.setAttribute("aria-label", isDiscInserted
-    ? `${audioPlayer.paused ? "Play" : "Pause"} ${track.title}`
+    ? `${isCurrentTrackPlaying ? "Pause" : "Play"} ${track.title}`
     : `Insert the CD and play ${track.title}`);
 }
 
@@ -527,6 +388,7 @@ function updatePlaybackControls() {
   cdDisc.setAttribute("aria-label", isDiscInserted
     ? `${isPlaying ? "Pause" : "Play"} ${tracks[currentTrackIndex].title}`
     : `Insert the CD and play ${tracks[currentTrackIndex].title}`);
+  updateTrackDetails();
   if (isPlaying) {
     startAudioGlow();
     if (wasSpinningDown) spotifyPlayer.style.setProperty("--disc-angle", getComputedStyle(cdDisc).rotate);
