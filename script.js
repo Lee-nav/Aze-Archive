@@ -45,7 +45,7 @@ function initializeStoryMotion() {
       passage.querySelectorAll(".story-photo").forEach((photo) => {
         const photoBounds = photo.getBoundingClientRect();
         const photoOffset = (photoBounds.top + photoBounds.height / 2 - viewportHeight / 2) / viewportHeight;
-      photo.style.setProperty("--photo-scroll-y", `${Math.min(24, Math.max(-24, photoOffset * -36))}px`);
+        photo.style.setProperty("--photo-scroll-y", `${Math.min(24, Math.max(-24, photoOffset * -36))}px`);
       });
     });
   };
@@ -149,6 +149,36 @@ photoCards.forEach((button) => {
     button.setAttribute("aria-label", isFlipped ? button.dataset.frontLabel : button.dataset.backLabel);
   });
 });
+
+const storyPhotos = document.querySelectorAll(".story-photo");
+if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  storyPhotos.forEach((photo) => {
+    let pointerFrame = 0;
+    let rotateX = 0;
+    let rotateY = 0;
+    photo.addEventListener("pointerenter", () => photo.classList.add("is-pointer-hovered"));
+    photo.addEventListener("pointermove", (event) => {
+      const bounds = photo.getBoundingClientRect();
+      const pointerX = (event.clientX - bounds.left) / bounds.width;
+      const pointerY = (event.clientY - bounds.top) / bounds.height;
+      rotateX = (.5 - pointerY) * 9;
+      rotateY = (pointerX - .5) * 11;
+      if (pointerFrame) return;
+      pointerFrame = window.requestAnimationFrame(() => {
+        photo.style.setProperty("--photo-rotate-x", `${rotateX}deg`);
+        photo.style.setProperty("--photo-rotate-y", `${rotateY}deg`);
+        pointerFrame = 0;
+      });
+    });
+    photo.addEventListener("pointerleave", () => {
+      if (pointerFrame) window.cancelAnimationFrame(pointerFrame);
+      pointerFrame = 0;
+      photo.classList.remove("is-pointer-hovered");
+      photo.style.removeProperty("--photo-rotate-x");
+      photo.style.removeProperty("--photo-rotate-y");
+    });
+  });
+}
 
 const lettersToggle = document.querySelector("#letters-toggle");
 const letterDialog = document.querySelector("#letter-dialog");
