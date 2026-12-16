@@ -723,31 +723,33 @@ button:active:not(:disabled) { transform: scale(.96); }
 
 @media (max-width: 620px) {
   .music-player {
-    padding: 8px max(10px, env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-right));
+    padding: 6px max(8px, env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-right));
   }
   .bottom-actions { left: max(10px, env(safe-area-inset-left)); }
-  .spotify-player { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; }
-  .player-track { grid-template-columns: 48px minmax(0, 1fr) 24px; gap: 8px; }
-  .spotify-player .cd-disc { width: 48px; }
+  .spotify-player { grid-template-columns: minmax(0, 1fr); gap: 7px; min-height: 0; padding: 10px 10px 8px; border-radius: 22px; }
+  .player-track { grid-template-columns: 52px minmax(0, 1fr) 32px; gap: 8px; }
+  .spotify-player .cd-disc { width: 52px; }
   .spotify-player .disc-rings { inset: 4px; }
   .spotify-player .disc-label { width: 20px; font-size: 13px; }
   .track-title { font-size: 12px; }
   .track-artist { font-size: 10px; }
+  .cd-eject { width: 32px; height: 32px; }
   .control-buttons {
     display: grid;
-    grid-template-columns: repeat(3, minmax(44px, 1fr));
-    grid-template-areas: "previous play next" "shuffle . repeat";
-    gap: 4px 0;
-    margin-bottom: 9px;
+    grid-template-columns: repeat(5, minmax(44px, 44px));
+    grid-template-areas: "shuffle previous play next repeat";
+    justify-content: space-evenly;
+    gap: 2px;
+    margin-bottom: 6px;
   }
   #shuffle-button { grid-area: shuffle; }
   #previous-button { grid-area: previous; }
   #play-toggle { grid-area: play; }
   #next-button { grid-area: next; }
   #repeat-button { grid-area: repeat; }
-  .player-icon-button { font-size: 17px; }
+  .player-icon-button { width: 44px; height: 44px; font-size: 17px; }
   .play-toggle { width: 44px; height: 44px; }
-  .progress-row { grid-template-columns: 27px minmax(0, 1fr) 27px; gap: 5px; }
+  .progress-row { grid-template-columns: 31px minmax(0, 1fr) 31px; gap: 5px; }
   .seek-slider, .volume-slider {
     height: 24px;
     background-position: center;
@@ -756,7 +758,7 @@ button:active:not(:disabled) { transform: scale(.96); }
   }
   .seek-slider::-webkit-slider-thumb, .volume-slider::-webkit-slider-thumb { opacity: 1; border: 1px solid var(--rose); }
   .seek-slider::-moz-range-thumb, .volume-slider::-moz-range-thumb { border: 1px solid var(--rose); }
-  .player-extra { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
+  .player-extra { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
   .volume-slider { width: 66px; }
   .player-status { overflow: hidden; margin-top: 5px; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
 }
